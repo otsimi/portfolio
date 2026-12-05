@@ -1,1 +1,147 @@
-<p>home works!</p>
+<section class="hero">
+
+    <div class="hero-glow"></div>
+  
+    <div class="container hero-content">
+  
+      <div class="professional-label">
+        <span class="status-dot"></span>
+        SOFTWARE ENGINEER · FINTECH
+      </div>
+  
+      <p class="greeting">Hello, I'm</p>
+  
+      <h1>Brighton Obadia<span>.</span></h1>
+  
+      <h2>
+        Engineering reliable
+        <span>digital payment solutions.</span>
+      </h2>
+  
+      <p class="hero-description">
+        Technology and digital banking professional
+        with experience in enterprise software development,
+        payment switch solutions, ATM and POS platforms,
+        systems integration and transaction monitoring.
+      </p>
+  
+      <p class="hero-description">
+        Passionate about building secure, reliable and
+        scalable financial technology solutions that
+        bridge business requirements and technical innovation.
+      </p>
+  
+      <div class="hero-actions">
+  
+        <a routerLink="/projects" class="btn btn-primary">
+          Explore my work
+          <lucide-icon
+            [img]="ArrowRightIcon"
+            [size]="18">
+          </lucide-icon>
+        </a>
+  
+        <a routerLink="/about" class="btn btn-outline">
+          More about me
+        </a>
+  
+      </div>
+  
+      <div class="location">
+        <lucide-icon
+          [img]="MapPinIcon"
+          [size]="18">
+        </lucide-icon>
+  
+        <span>Nairobi, Kenya</span>
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <section class="section expertise-section">
+  
+    <div class="container">
+  
+      <p class="section-label">
+        What I Do
+      </p>
+  
+      <h2 class="section-title">
+        Core Areas of Expertise
+      </h2>
+  
+      <p class="section-description">
+        Combining software engineering and financial
+        technology experience to deliver reliable,
+        business-focused digital solutions.
+      </p>
+  
+      <div class="expertise-grid">
+  
+        @for (item of expertise; track item.title) {
+  
+          <article class="expertise-card">
+  
+            <div class="icon-wrapper">
+  
+              <lucide-icon
+                [img]="item.icon"
+                [size]="26">
+              </lucide-icon>
+  
+            </div>
+  
+            <h3>{{ item.title }}</h3>
+  
+            <p>{{ item.description }}</p>
+  
+          </article>
+  
+        }
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <section class="section contact-banner">
+  
+    <div class="container">
+  
+      <div class="banner-content">
+  
+        <div>
+          <p class="section-label">
+            Let's Connect
+          </p>
+  
+          <h2>
+            Building the future of digital banking.
+          </h2>
+  
+          <p>
+            Interested in financial technology,
+            payment infrastructure and enterprise
+            engineering opportunities.
+          </p>
+        </div>
+  
+        <a routerLink="/contact" class="btn btn-primary">
+          Get in touch
+          <lucide-icon
+            [img]="ArrowRightIcon"
+            [size]="18">
+          </lucide-icon>
+        </a>
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  

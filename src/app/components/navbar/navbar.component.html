@@ -1,1 +1,58 @@
-<p>navbar works!</p>
+<header class="navbar">
+
+    <div class="container nav-container">
+  
+      <a
+        routerLink="/"
+        class="brand"
+        aria-label="Portfolio homepage"
+        (click)="closeMenu()">
+  
+        BO<span>.</span>
+  
+      </a>
+  
+      <nav
+        id="primary-navigation"
+        aria-label="Main navigation"
+        class="nav-links"
+        [class.open]="isMenuOpen">
+  
+        @for (link of navLinks; track link.path) {
+  
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{
+              exact: link.path === '/'
+            }"
+            ariaCurrentWhenActive="page"
+            (click)="closeMenu()">
+  
+            {{ link.label }}
+  
+          </a>
+  
+        }
+  
+      </nav>
+  
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-controls="primary-navigation"
+        [attr.aria-expanded]="isMenuOpen"
+        [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'"
+        (click)="toggleMenu()">
+  
+        <lucide-icon
+          [img]="isMenuOpen ? CloseIcon : MenuIcon"
+          [size]="26">
+        </lucide-icon>
+  
+      </button>
+  
+    </div>
+  
+  </header>
+  
