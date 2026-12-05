@@ -1,1 +1,544 @@
-<p>contact works!</p>
+<section class="page-header">
+
+    <div class="container">
+  
+      <p class="section-label">
+        Let's Connect
+      </p>
+  
+      <h1>
+        Great opportunities begin with
+        <span>a conversation.</span>
+      </h1>
+  
+      <p class="header-description">
+        Let's connect on payment technology,
+        digital banking, software engineering
+        and opportunities to build reliable
+        financial systems.
+      </p>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Contact Section -->
+  
+  <section class="section contact-section">
+  
+    <div class="container contact-grid">
+  
+  
+      <!-- Contact Information -->
+  
+      <div class="contact-information">
+  
+        <p class="section-label">
+          Get In Touch
+        </p>
+  
+        <h2>Contact information</h2>
+  
+        <p class="contact-description">
+          I welcome professional conversations,
+          engineering collaborations and opportunities
+          within financial technology and digital banking.
+        </p>
+  
+        <div class="contact-links">
+  
+  
+          <!-- Email -->
+  
+          @if (email) {
+  
+            <a
+              class="contact-card"
+              [href]="'mailto:' + email">
+  
+              <div class="contact-icon">
+  
+                <lucide-icon
+                  [img]="MailIcon"
+                  [size]="24">
+                </lucide-icon>
+  
+              </div>
+  
+              <div class="contact-details">
+  
+                <h3>Email Address</h3>
+  
+                <p>{{ email }}</p>
+  
+              </div>
+  
+              <lucide-icon
+                class="external-icon"
+                [img]="ExternalLinkIcon"
+                [size]="17">
+              </lucide-icon>
+  
+            </a>
+  
+          }
+  
+  
+          <!-- LinkedIn -->
+  
+          @if (linkedinUrl) {
+  
+            <a
+              class="contact-card"
+              [href]="linkedinUrl"
+              target="_blank"
+              rel="noopener noreferrer">
+  
+              <div class="contact-icon">
+  
+                <lucide-icon
+                  [img]="LinkedinIcon"
+                  [size]="24">
+                </lucide-icon>
+  
+              </div>
+  
+              <div class="contact-details">
+  
+                <h3>LinkedIn</h3>
+  
+                <p>Connect with me professionally</p>
+  
+              </div>
+  
+              <lucide-icon
+                class="external-icon"
+                [img]="ExternalLinkIcon"
+                [size]="17">
+              </lucide-icon>
+  
+            </a>
+  
+          }
+  
+  
+          <!-- GitHub -->
+  
+          @if (githubUrl) {
+  
+            <a
+              class="contact-card"
+              [href]="githubUrl"
+              target="_blank"
+              rel="noopener noreferrer">
+  
+              <div class="contact-icon">
+  
+                <lucide-icon
+                  [img]="GithubIcon"
+                  [size]="24">
+                </lucide-icon>
+  
+              </div>
+  
+              <div class="contact-details">
+  
+                <h3>GitHub</h3>
+  
+                <p>Explore my software projects</p>
+  
+              </div>
+  
+              <lucide-icon
+                class="external-icon"
+                [img]="ExternalLinkIcon"
+                [size]="17">
+              </lucide-icon>
+  
+            </a>
+  
+          }
+  
+  
+          <!-- Location -->
+  
+          <div class="contact-card">
+  
+            <div class="contact-icon">
+  
+              <lucide-icon
+                [img]="MapPinIcon"
+                [size]="24">
+              </lucide-icon>
+  
+            </div>
+  
+            <div class="contact-details">
+  
+              <h3>Location</h3>
+  
+              <p>{{ location }}</p>
+  
+            </div>
+  
+          </div>
+  
+        </div>
+  
+  
+        <!-- Downloadable CV -->
+  
+        <article class="cv-card">
+  
+          <div class="cv-icon">
+  
+            <lucide-icon
+              [img]="FileIcon"
+              [size]="32">
+            </lucide-icon>
+  
+          </div>
+  
+          <p class="section-label">
+            Professional Profile
+          </p>
+  
+          <h3>Curriculum Vitae</h3>
+  
+          <p>
+            Download my professional CV for a detailed
+            overview of my work experience, technical
+            competencies, education and qualifications.
+          </p>
+  
+          <a
+            class="btn btn-primary download-button"
+            [href]="cvUrl"
+            download="brighton.obadia-cv.pdf">
+  
+            <lucide-icon
+              [img]="DownloadIcon"
+              [size]="20">
+            </lucide-icon>
+  
+            Download CV (PDF)
+  
+          </a>
+  
+          <a
+            class="preview-link"
+            [href]="cvUrl"
+            target="_blank"
+            rel="noopener noreferrer">
+  
+            Preview CV
+  
+            <lucide-icon
+              [img]="ExternalLinkIcon"
+              [size]="14">
+            </lucide-icon>
+  
+          </a>
+  
+        </article>
+  
+      </div>
+  
+  
+      <!-- Contact Form -->
+  
+      <div class="form-card">
+  
+        <div class="form-heading">
+  
+          <div class="contact-icon">
+  
+            <lucide-icon
+              [img]="SendIcon"
+              [size]="26">
+            </lucide-icon>
+  
+          </div>
+  
+          <h2>Send me a message</h2>
+  
+          <p>
+            Have a professional opportunity,
+            collaboration or project to discuss?
+            I would be happy to hear from you.
+          </p>
+  
+        </div>
+  
+        <form
+          [formGroup]="contactForm"
+          (ngSubmit)="onSubmit()"
+          novalidate>
+  
+  
+          <!-- Full Name -->
+  
+          <div class="form-group">
+  
+            <label for="name">
+              Full Name <span>*</span>
+            </label>
+  
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              maxlength="100"
+              required
+              [class.invalid]="
+                f.name.invalid &&
+                (f.name.touched || submitted)
+              ">
+  
+            @if (
+              f.name.invalid &&
+              (f.name.touched || submitted)
+            ) {
+  
+              <small class="error-message">
+                Please enter a valid name
+                of at least 2 characters.
+              </small>
+  
+            }
+  
+          </div>
+  
+  
+          <!-- Email Address -->
+  
+          <div class="form-group">
+  
+            <label for="email">
+              Email Address <span>*</span>
+            </label>
+  
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="Enter your email address"
+              autocomplete="email"
+              maxlength="150"
+              required
+              [class.invalid]="
+                f.email.invalid &&
+                (f.email.touched || submitted)
+              ">
+  
+            @if (
+              f.email.invalid &&
+              (f.email.touched || submitted)
+            ) {
+  
+              <small class="error-message">
+                Please enter a valid email address.
+              </small>
+  
+            }
+  
+          </div>
+  
+  
+          <!-- Subject -->
+  
+          <div class="form-group">
+  
+            <label for="subject">
+              Subject <span>*</span>
+            </label>
+  
+            <input
+              id="subject"
+              type="text"
+              formControlName="subject"
+              placeholder="What would you like to discuss?"
+              maxlength="150"
+              required
+              [class.invalid]="
+                f.subject.invalid &&
+                (f.subject.touched || submitted)
+              ">
+  
+            @if (
+              f.subject.invalid &&
+              (f.subject.touched || submitted)
+            ) {
+  
+              <small class="error-message">
+                Please enter a subject of at least
+                3 characters.
+              </small>
+  
+            }
+  
+          </div>
+  
+  
+          <!-- Message -->
+  
+          <div class="form-group">
+  
+            <label for="message">
+              Message <span>*</span>
+            </label>
+  
+            <textarea
+              id="message"
+              formControlName="message"
+              rows="7"
+              maxlength="2000"
+              placeholder="Write your message here..."
+              required
+              [class.invalid]="
+                f.message.invalid &&
+                (f.message.touched || submitted)
+              ">
+            </textarea>
+  
+            <div class="message-meta">
+  
+              <div>
+  
+                @if (
+                  f.message.invalid &&
+                  (f.message.touched || submitted)
+                ) {
+  
+                  <small class="error-message">
+                    Please enter a message of at least
+                    10 characters.
+                  </small>
+  
+                }
+  
+              </div>
+  
+              <small class="character-count">
+  
+                {{ f.message.value.length }}/2000
+  
+              </small>
+  
+            </div>
+  
+          </div>
+  
+  
+          <!-- Form Actions -->
+  
+          <div class="form-actions">
+  
+            <button
+              type="submit"
+              class="btn btn-primary submit-button">
+  
+              Compose Email
+  
+              <lucide-icon
+                [img]="SendIcon"
+                [size]="18">
+              </lucide-icon>
+  
+            </button>
+  
+            <button
+              type="button"
+              class="btn btn-outline reset-button"
+              (click)="resetForm()">
+  
+              Clear Form
+  
+            </button>
+  
+          </div>
+  
+          <p class="form-note">
+  
+            Your message will open in your preferred
+            email application. No information is
+            stored by this contact form.
+  
+          </p>
+  
+          @if (formFeedback) {
+  
+            <div
+              class="form-feedback"
+              role="status">
+  
+              <p>{{ formFeedback }}</p>
+  
+            </div>
+  
+          }
+  
+        </form>
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Professional Interests -->
+  
+  <section class="section interests-section">
+  
+    <div class="container">
+  
+      <p class="section-label">
+        Professional Interests
+      </p>
+  
+      <h2 class="section-title">
+        Areas of collaboration
+      </h2>
+  
+      <p class="section-description">
+        I am particularly interested in opportunities
+        that combine financial services, technology,
+        engineering and reliable digital infrastructure.
+      </p>
+  
+      <div class="interests-grid">
+  
+        @for (
+          interest of professionalInterests;
+          track interest.title
+        ) {
+  
+          <article class="interest-card">
+  
+            <div class="contact-icon">
+  
+              <lucide-icon
+                [img]="interest.icon"
+                [size]="26">
+              </lucide-icon>
+  
+            </div>
+  
+            <h3>{{ interest.title }}</h3>
+  
+            <p>{{ interest.description }}</p>
+  
+          </article>
+  
+        }
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
