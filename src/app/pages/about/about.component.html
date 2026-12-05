@@ -1,1 +1,416 @@
-<p>about works!</p>
+<section class="page-header">
+
+    <div class="container">
+  
+      <p class="section-label">
+        Get to know me
+      </p>
+  
+      <h1>
+        Beyond the <span>code.</span>
+      </h1>
+  
+      <p class="header-description">
+        A technology professional driven by curiosity,
+        continuous learning and a passion for building
+        reliable financial technology solutions.
+      </p>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Professional Biography -->
+  
+  <section class="section biography-section">
+  
+    <div class="container biography-grid">
+  
+      <!-- Profile Card -->
+  
+      <aside class="profile-card">
+  
+        <div class="profile-image">
+  
+          @if (!imageFailed) {
+  
+            <img
+              [src]="profileImage"
+              alt="Professional portrait of Brighton Obadia"
+              (error)="onImageError()">
+  
+          } @else {
+  
+            <div class="image-placeholder">
+  
+              <lucide-icon
+                [img]="UserIcon"
+                [size]="100">
+              </lucide-icon>
+  
+            </div>
+  
+          }
+  
+        </div>
+  
+        <div class="profile-information">
+  
+          <h2>Brighton Obadia</h2>
+  
+          <p class="profile-title">
+            Software Engineer
+          </p>
+  
+          <p class="profile-specialization">
+            Digital Banking &amp; Financial Technology
+          </p>
+  
+          <div class="profile-divider"></div>
+  
+          <div class="profile-detail">
+  
+            <lucide-icon
+              [img]="MapPinIcon"
+              [size]="18">
+            </lucide-icon>
+  
+            <span>Nairobi, Kenya</span>
+  
+          </div>
+  
+          <div class="profile-detail">
+  
+            <lucide-icon
+              [img]="BriefcaseIcon"
+              [size]="18">
+            </lucide-icon>
+  
+            <span>Financial Technology</span>
+  
+          </div>
+  
+          <div class="profile-detail">
+  
+            <lucide-icon
+              [img]="GraduationIcon"
+              [size]="18">
+            </lucide-icon>
+  
+            <span>University of Nairobi</span>
+  
+          </div>
+  
+          <a
+            routerLink="/contact"
+            class="btn btn-outline profile-button">
+  
+            Get in touch
+  
+            <lucide-icon
+              [img]="ArrowRightIcon"
+              [size]="16">
+            </lucide-icon>
+  
+          </a>
+  
+        </div>
+  
+      </aside>
+  
+  
+      <!-- Biography Content -->
+  
+      <article class="biography-content">
+  
+        <p class="section-label">
+          My Story
+        </p>
+  
+        <h2 class="section-title">
+          My professional journey
+        </h2>
+  
+        <p>
+          I am a software engineering and digital banking
+          professional with experience in developing,
+          integrating and supporting enterprise financial
+          technology solutions.
+        </p>
+  
+        <p>
+          My journey into technology began with a strong
+          curiosity about how software can solve real-world
+          problems. Although my academic background is in
+          Biochemistry, I independently developed my software
+          engineering skills through continuous learning,
+          practical projects and hands-on professional
+          experience.
+        </p>
+  
+        <p>
+          My experience in digital banking provided valuable
+          exposure to customer-facing financial platforms,
+          digital payment channels and the operational
+          challenges associated with delivering reliable
+          banking services.
+        </p>
+  
+        <p>
+          As a software developer, I have contributed to
+          enterprise payment switch solutions, including
+          ATM and POS onboarding, agency banking workflows,
+          transaction reporting, role-based approval
+          processes and backend service integrations.
+        </p>
+  
+        <p>
+          These experiences have strengthened my understanding
+          of the relationship between software engineering,
+          payment infrastructure, transaction integrity and
+          operational excellence.
+        </p>
+  
+        <p>
+          My professional goal is to continue developing
+          expertise in card payment platforms, financial
+          systems architecture and the engineering of
+          secure, scalable and resilient banking solutions.
+        </p>
+  
+        <div class="focus-highlight">
+  
+          <span>Current Professional Focus</span>
+  
+          <p>
+            Card Payment Platforms · Payment Infrastructure ·
+            Digital Banking · Enterprise Engineering
+          </p>
+  
+        </div>
+  
+        <a
+          routerLink="/experience"
+          class="btn btn-primary">
+  
+          Explore my experience
+  
+          <lucide-icon
+            [img]="ArrowRightIcon"
+            [size]="18">
+          </lucide-icon>
+  
+        </a>
+  
+      </article>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Professional Focus -->
+  
+  <section class="section focus-section">
+  
+    <div class="container">
+  
+      <p class="section-label">
+        Professional Direction
+      </p>
+  
+      <h2 class="section-title">
+        Where I create value
+      </h2>
+  
+      <p class="section-description">
+        Bringing together technical engineering capabilities
+        and financial technology knowledge to solve
+        practical business challenges.
+      </p>
+  
+      <div class="focus-grid">
+  
+        @for (item of professionalFocus; track item.title) {
+  
+          <article class="focus-card">
+  
+            <div class="icon-wrapper">
+  
+              <lucide-icon
+                [img]="item.icon"
+                [size]="28">
+              </lucide-icon>
+  
+            </div>
+  
+            <h3>{{ item.title }}</h3>
+  
+            <p>{{ item.description }}</p>
+  
+          </article>
+  
+        }
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Engineering Philosophy -->
+  
+  <section class="section philosophy-section">
+  
+    <div class="container">
+  
+      <p class="section-label">
+        How I Think
+      </p>
+  
+      <h2 class="section-title">
+        My engineering philosophy
+      </h2>
+  
+      <p class="section-description">
+        The principles that guide my approach to
+        software development, financial systems
+        and technology operations.
+      </p>
+  
+      <div class="principles-grid">
+  
+        @for (principle of engineeringPrinciples;
+              track principle.title) {
+  
+          <article class="principle-card">
+  
+            <div class="icon-wrapper">
+  
+              <lucide-icon
+                [img]="principle.icon"
+                [size]="26">
+              </lucide-icon>
+  
+            </div>
+  
+            <div>
+  
+              <h3>{{ principle.title }}</h3>
+  
+              <p>{{ principle.description }}</p>
+  
+            </div>
+  
+          </article>
+  
+        }
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Education -->
+  
+  <section class="section education-section">
+  
+    <div class="container">
+  
+      <p class="section-label">
+        Academic Background
+      </p>
+  
+      <h2 class="section-title">
+        Education
+      </h2>
+  
+      <p class="section-description">
+        An academic foundation complemented by
+        independent technical learning and
+        professional software engineering experience.
+      </p>
+  
+      @for (item of education; track item.institution) {
+  
+        <article class="education-card">
+  
+          <div class="education-icon">
+  
+            <lucide-icon
+              [img]="GraduationIcon"
+              [size]="36">
+            </lucide-icon>
+  
+          </div>
+  
+          <div class="education-content">
+  
+            <h3>{{ item.institution }}</h3>
+  
+            <p class="qualification">
+              {{ item.qualification }}
+            </p>
+  
+            <p class="education-period">
+              {{ item.period }}
+            </p>
+  
+            <p class="education-description">
+              {{ item.description }}
+            </p>
+  
+          </div>
+  
+        </article>
+  
+      }
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Call to Action -->
+  
+  <section class="section about-cta">
+  
+    <div class="container">
+  
+      <div class="cta-content">
+  
+        <p class="section-label">
+          Turning Knowledge Into Solutions
+        </p>
+  
+        <h2>
+          Explore what I have built.
+        </h2>
+  
+        <p>
+          Discover my technical projects, engineering
+          capabilities and practical approaches to
+          solving real-world technology challenges.
+        </p>
+  
+        <a routerLink="/projects" class="btn btn-primary">
+  
+          View my projects
+  
+          <lucide-icon
+            [img]="ArrowRightIcon"
+            [size]="18">
+          </lucide-icon>
+  
+        </a>
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
