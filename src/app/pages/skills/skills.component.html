@@ -1,1 +1,384 @@
-<p>skills works!</p>
+<section class="page-header">
+
+    <div class="container">
+  
+      <p class="section-label">
+        Technical Expertise
+      </p>
+  
+      <h1>
+        Capabilities that <span>power solutions.</span>
+      </h1>
+  
+      <p class="header-description">
+        Combining software engineering, payment
+        technology, banking operations and financial
+        engineering to solve complex business
+        and technology challenges.
+      </p>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Technical Skills -->
+  
+  <section class="section skills-section">
+  
+    <div class="container">
+  
+      <p class="section-label">
+        Core Competencies
+      </p>
+  
+      <h2 class="section-title">
+        Technical skills &amp; expertise
+      </h2>
+  
+      <p class="section-description">
+        A multidisciplinary skill set developed through
+        professional banking experience, enterprise
+        software development, personal projects and
+        continuous technical learning.
+      </p>
+  
+  
+      <!-- Category Filters -->
+  
+      <div
+        class="category-filters"
+        role="group"
+        aria-label="Filter technical skills">
+  
+        @for (category of categories; track category.value) {
+  
+          <button
+            type="button"
+            class="filter-button"
+            [class.active]="activeCategory() === category.value"
+            [attr.aria-pressed]="activeCategory() === category.value"
+            (click)="selectCategory(category.value)">
+  
+            {{ category.label }}
+  
+          </button>
+  
+        }
+  
+      </div>
+  
+  
+      <!-- Results Count -->
+  
+      <div class="results-info" aria-live="polite">
+  
+        Showing {{ filteredSkills().length }}
+        of {{ skillGroups.length }} competency areas
+  
+      </div>
+  
+  
+      <!-- Skill Cards -->
+  
+      <div class="skills-grid">
+  
+        @for (group of filteredSkills(); track group.title) {
+  
+          <article class="skill-card">
+  
+            <div class="skill-card-header">
+  
+              <div class="icon-wrapper">
+  
+                <lucide-icon
+                  [img]="group.icon"
+                  [size]="28">
+                </lucide-icon>
+  
+              </div>
+  
+              <span class="experience-level">
+  
+                {{ group.level }}
+  
+              </span>
+  
+            </div>
+  
+            <h3>{{ group.title }}</h3>
+  
+            <p class="skill-description">
+  
+              {{ group.description }}
+  
+            </p>
+  
+            <div class="card-divider"></div>
+  
+            <div class="skill-tags">
+  
+              @for (skill of group.skills; track skill) {
+  
+                <span class="skill-tag">
+  
+                  {{ skill }}
+  
+                </span>
+  
+              }
+  
+            </div>
+  
+          </article>
+  
+        }
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Certifications and Training -->
+  
+  <section class="section certifications-section">
+  
+    <div class="container">
+  
+      <p class="section-label">
+        Professional Development
+      </p>
+  
+      <h2 class="section-title">
+        Certifications &amp; training
+      </h2>
+  
+      <p class="section-description">
+        Continuous professional development across
+        cybersecurity, infrastructure, banking
+        technology and enterprise systems.
+      </p>
+  
+      <div class="certifications-grid">
+  
+        @for (certification of certifications;
+              track certification.title) {
+  
+          <article class="certification-card">
+  
+            <div class="certification-icon">
+  
+              <lucide-icon
+                [img]="certification.icon"
+                [size]="26">
+              </lucide-icon>
+  
+            </div>
+  
+            <div class="certification-content">
+  
+              <h3>{{ certification.title }}</h3>
+  
+              <p>{{ certification.description }}</p>
+  
+            </div>
+  
+          </article>
+  
+        }
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Financial Engineering -->
+  
+  <section class="section financial-section">
+  
+    <div class="container">
+  
+      <p class="section-label">
+        Academic Development
+      </p>
+  
+      <h2 class="section-title">
+        Financial engineering
+      </h2>
+  
+      <p class="section-description">
+        Expanding my technical background through
+        postgraduate education in quantitative
+        finance and financial systems.
+      </p>
+  
+      <article class="financial-card">
+  
+        <div class="financial-header">
+  
+          <div class="financial-icon">
+  
+            <lucide-icon
+              [img]="GraduationIcon"
+              [size]="42">
+            </lucide-icon>
+  
+          </div>
+  
+          <div class="financial-heading">
+  
+            <span class="academic-status">
+              Currently Pursuing
+            </span>
+  
+            <h3>
+              Master of Science in Financial Engineering
+            </h3>
+  
+            <p class="university-name">
+              WorldQuant University
+            </p>
+  
+          </div>
+  
+        </div>
+  
+        <p class="financial-description">
+          Developing a deeper understanding of the
+          mathematical, computational and financial
+          principles underlying modern financial systems,
+          quantitative analysis and risk management.
+        </p>
+  
+        <h4>Areas of Academic Development</h4>
+  
+        <div class="financial-topics">
+  
+          @for (topic of financialEngineeringTopics;
+                track topic) {
+  
+            <div class="financial-topic">
+  
+              <lucide-icon
+                [img]="CheckIcon"
+                [size]="18">
+              </lucide-icon>
+  
+              <span>{{ topic }}</span>
+  
+            </div>
+  
+          }
+  
+        </div>
+  
+      </article>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Developing Technical Knowledge -->
+  
+  <section class="section knowledge-section">
+  
+    <div class="container">
+  
+      <p class="section-label">
+        Continuous Learning
+      </p>
+  
+      <h2 class="section-title">
+        Expanding my technical knowledge
+      </h2>
+  
+      <p class="section-description">
+        Areas of ongoing learning and professional
+        development relevant to card platforms,
+        payment infrastructure and financial systems
+        engineering.
+      </p>
+  
+      <div class="knowledge-grid">
+  
+        @for (item of developingKnowledge; track item.title) {
+  
+          <article class="knowledge-card">
+  
+            <div class="icon-wrapper">
+  
+              <lucide-icon
+                [img]="item.icon"
+                [size]="26">
+              </lucide-icon>
+  
+            </div>
+  
+            <h3>{{ item.title }}</h3>
+  
+            <p>{{ item.description }}</p>
+  
+          </article>
+  
+        }
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Call to Action -->
+  
+  <section class="section skills-cta">
+  
+    <div class="container">
+  
+      <div class="cta-content">
+  
+        <p class="section-label">
+          Knowledge Into Practice
+        </p>
+  
+        <h2>
+          Technical skills applied to real-world solutions.
+        </h2>
+  
+        <p>
+          Explore my software development projects,
+          financial technology contributions and
+          practical engineering experience.
+        </p>
+  
+        <div class="cta-actions">
+  
+          <a routerLink="/projects" class="btn btn-primary">
+  
+            Explore my projects
+  
+            <lucide-icon
+              [img]="ArrowRightIcon"
+              [size]="18">
+            </lucide-icon>
+  
+          </a>
+  
+          <a routerLink="/experience" class="btn btn-outline">
+  
+            View my experience
+  
+          </a>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  </section>  

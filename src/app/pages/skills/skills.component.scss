@@ -1,0 +1,610 @@
+:host {
+    display: block;
+  }
+  
+  .page-header {
+    padding: 85px 0 65px;
+  
+    border-bottom: 1px solid var(--border-color);
+  
+    background: radial-gradient(
+      ellipse at top right,
+      rgba(56, 189, 248, 0.08),
+      transparent 65%
+    );
+  
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -1.8px;
+      margin-bottom: 22px;
+  
+      span {
+        color: var(--accent-primary);
+      }
+    }
+  }
+  
+  .header-description {
+    max-width: 780px;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.9;
+  }
+  
+  
+  /* =========================================
+     CATEGORY FILTERS
+  ========================================= */
+  
+  .category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  
+    margin-bottom: 24px;
+  }
+  
+  .filter-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    padding: 11px 18px;
+  
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+  
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+  
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+  
+    cursor: pointer;
+    transition: var(--transition);
+  
+    &:hover {
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+  
+    &.active {
+      background: var(--accent-primary);
+      color: var(--bg-primary);
+      border-color: var(--accent-primary);
+      font-weight: 600;
+    }
+  
+    &:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 3px;
+    }
+  }
+  
+  .results-info {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    margin-bottom: 25px;
+  }
+  
+  
+  /* =========================================
+     SKILLS GRID
+  ========================================= */
+  
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+  }
+  
+  .skill-card {
+    padding: 30px;
+  
+    background: var(--bg-secondary);
+  
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+  
+    transition: var(--transition);
+  
+    &:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-4px);
+    }
+  
+    h3 {
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+  }
+  
+  .skill-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+  
+    margin-bottom: 22px;
+  }
+  
+  .icon-wrapper {
+    width: 56px;
+    height: 56px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    flex-shrink: 0;
+  
+    background: var(--accent-muted);
+    color: var(--accent-primary);
+  
+    border-radius: var(--radius-md);
+  
+    lucide-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  
+  .experience-level {
+    color: var(--accent-primary);
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+  
+  .skill-description {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.85;
+  }
+  
+  .card-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 24px 0;
+  }
+  
+  
+  /* =========================================
+     SKILL TAGS
+  ========================================= */
+  
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  
+  .skill-tag {
+    display: inline-flex;
+    align-items: center;
+  
+    padding: 7px 12px;
+  
+    background: var(--bg-card);
+    color: var(--text-secondary);
+  
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+  
+    font-size: 0.75rem;
+    font-weight: 500;
+  
+    transition: var(--transition);
+  
+    &:hover {
+      color: var(--accent-primary);
+      border-color: rgba(56, 189, 248, 0.35);
+      background: var(--accent-muted);
+    }
+  }
+  
+  
+  /* =========================================
+     CERTIFICATIONS
+  ========================================= */
+  
+  .certifications-section {
+    background: var(--bg-secondary);
+  
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  
+  .certification-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  
+    padding: 28px;
+  
+    background: var(--bg-primary);
+  
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+  
+    transition: var(--transition);
+  
+    &:hover {
+      border-color: var(--accent-primary);
+    }
+  }
+  
+  .certification-icon {
+    width: 52px;
+    height: 52px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    flex-shrink: 0;
+  
+    background: var(--accent-muted);
+    color: var(--accent-primary);
+  
+    border-radius: var(--radius-md);
+  
+    lucide-icon {
+      display: flex;
+    }
+  }
+  
+  .certification-content {
+  
+    h3 {
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5;
+  
+      margin-bottom: 9px;
+    }
+  
+    p {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      line-height: 1.85;
+    }
+  }
+  
+  
+  /* =========================================
+     FINANCIAL ENGINEERING
+  ========================================= */
+  
+  .financial-card {
+    padding: 36px;
+  
+    background: linear-gradient(
+      135deg,
+      var(--bg-secondary),
+      var(--bg-card)
+    );
+  
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+  }
+  
+  .financial-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+  
+    margin-bottom: 28px;
+  }
+  
+  .financial-icon {
+    width: 85px;
+    height: 85px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    flex-shrink: 0;
+  
+    background: var(--accent-muted);
+    color: var(--accent-primary);
+  
+    border-radius: var(--radius-md);
+  
+    lucide-icon {
+      display: flex;
+    }
+  }
+  
+  .academic-status {
+    display: inline-block;
+  
+    color: var(--accent-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+  
+    margin-bottom: 8px;
+  }
+  
+  .financial-heading {
+  
+    h3 {
+      color: var(--text-primary);
+      font-size: clamp(1.25rem, 3vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.4;
+  
+      margin-bottom: 8px;
+    }
+  }
+  
+  .university-name {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+  
+  .financial-description {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.9;
+  
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+  
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .financial-card h4 {
+    font-size: 1rem;
+    font-weight: 600;
+  
+    margin-bottom: 22px;
+  }
+  
+  .financial-topics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  
+  .financial-topic {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  
+    lucide-icon {
+      display: flex;
+      flex-shrink: 0;
+      color: var(--accent-primary);
+    }
+  }
+  
+  
+  /* =========================================
+     DEVELOPING KNOWLEDGE
+  ========================================= */
+  
+  .knowledge-section {
+    background: var(--bg-secondary);
+  
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  
+  .knowledge-card {
+    padding: 28px;
+  
+    background: var(--bg-primary);
+  
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+  
+    transition: var(--transition);
+  
+    &:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-primary);
+    }
+  
+    .icon-wrapper {
+      margin-bottom: 22px;
+    }
+  
+    h3 {
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.5;
+  
+      margin-bottom: 12px;
+    }
+  
+    p {
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      line-height: 1.85;
+    }
+  }
+  
+  
+  /* =========================================
+     CALL TO ACTION
+  ========================================= */
+  
+  .cta-content {
+    max-width: 800px;
+    margin-inline: auto;
+    text-align: center;
+  
+    h2 {
+      color: var(--text-primary);
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 700;
+      line-height: 1.4;
+  
+      margin-bottom: 18px;
+    }
+  
+    > p:not(.section-label) {
+      color: var(--text-secondary);
+      line-height: 1.9;
+  
+      margin-bottom: 30px;
+    }
+  }
+  
+  .cta-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  
+    gap: 15px;
+  }
+  
+  
+  /* =========================================
+     TABLET RESPONSIVENESS
+  ========================================= */
+  
+  @media (max-width: 1000px) {
+  
+    .knowledge-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+    .financial-topics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+    .skill-card {
+      padding: 25px;
+    }
+  
+    .certification-card {
+      padding: 24px;
+    }
+  
+  }
+  
+  
+  /* =========================================
+     MOBILE RESPONSIVENESS
+  ========================================= */
+  
+  @media (max-width: 768px) {
+  
+    .page-header {
+      padding: 55px 0 45px;
+  
+      h1 {
+        letter-spacing: -1px;
+      }
+    }
+  
+    .header-description {
+      font-size: 0.95rem;
+    }
+  
+    .skills-grid,
+    .certifications-grid,
+    .knowledge-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .category-filters {
+      gap: 8px;
+    }
+  
+    .filter-button {
+      padding: 9px 13px;
+      font-size: 0.75rem;
+    }
+  
+    .financial-card {
+      padding: 26px;
+    }
+  
+    .financial-header {
+      align-items: flex-start;
+      gap: 18px;
+    }
+  
+    .financial-icon {
+      width: 65px;
+      height: 65px;
+    }
+  
+  }
+  
+  
+  /* =========================================
+     SMALL MOBILE DEVICES
+  ========================================= */
+  
+  @media (max-width: 480px) {
+  
+    .skill-card,
+    .certification-card,
+    .knowledge-card,
+    .financial-card {
+      padding: 20px;
+    }
+  
+    .financial-header {
+      flex-direction: column;
+    }
+  
+    .financial-topics {
+      grid-template-columns: 1fr;
+    }
+  
+    .certification-card {
+      gap: 14px;
+    }
+  
+    .certification-icon {
+      width: 44px;
+      height: 44px;
+    }
+  
+    .skill-tag {
+      font-size: 0.7rem;
+      padding: 6px 10px;
+    }
+  
+    .cta-actions {
+      flex-direction: column;
+  
+      .btn {
+        width: 100%;
+      }
+    }
+  
+  }
+  
