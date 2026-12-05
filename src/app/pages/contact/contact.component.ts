@@ -56,7 +56,7 @@ export class ContactComponent {
 
   readonly location = 'Nairobi, Kenya';
 
-  readonly cvUrl = 'documents/brighton.obadia-cv.pdf';
+  readonly cvUrl = 'documents/Brighton-Obadia-CV.pdf';
 
   readonly contactForm;
 
