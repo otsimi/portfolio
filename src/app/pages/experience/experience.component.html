@@ -1,1 +1,400 @@
-<p>experience works!</p>
+
+<!-- Page Header -->
+
+<section class="page-header">
+
+    <div class="container">
+  
+      <p class="section-label">
+        Professional Journey
+      </p>
+  
+      <h1>
+        Experience that <span>drives impact.</span>
+      </h1>
+  
+      <p class="header-description">
+        Combining digital banking operations, payment
+        channel support, software engineering and
+        financial technology to deliver reliable,
+        customer-focused financial services.
+      </p>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Professional Highlights -->
+  
+  <section class="highlights-section">
+  
+    <div class="container highlights-grid">
+  
+      @for (item of highlights; track item.title) {
+  
+        <article class="highlight-card">
+  
+          <div class="icon-wrapper">
+  
+            <lucide-icon
+              [img]="item.icon"
+              [size]="28">
+            </lucide-icon>
+  
+          </div>
+  
+          <div>
+  
+            <h3>{{ item.title }}</h3>
+  
+            <p>{{ item.description }}</p>
+  
+          </div>
+  
+        </article>
+  
+      }
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Career Timeline -->
+  
+  <section class="section experience-section">
+  
+    <div class="container">
+  
+      <p class="section-label">
+        Career Timeline
+      </p>
+  
+      <h2 class="section-title">
+        Professional experience
+      </h2>
+  
+      <p class="section-description">
+        My professional journey across digital banking,
+        payment channel operations, enterprise software
+        development and financial technology.
+      </p>
+  
+      <div class="timeline">
+  
+        @for (experience of experiences; track experience.company) {
+  
+          <div class="timeline-item">
+  
+            <div class="timeline-marker">
+  
+              <lucide-icon
+                [img]="BriefcaseIcon"
+                [size]="21">
+              </lucide-icon>
+  
+            </div>
+  
+            <article class="experience-card">
+  
+              <!-- Experience Header -->
+  
+              <div class="experience-header">
+  
+                <div class="experience-heading">
+  
+                  <div class="experience-period">
+  
+                    <lucide-icon
+                      [img]="CalendarIcon"
+                      [size]="16">
+                    </lucide-icon>
+  
+                    <span>{{ experience.period }}</span>
+  
+                  </div>
+  
+                  <h3>{{ experience.position }}</h3>
+  
+                  <div class="company-name">
+  
+                    <lucide-icon
+                      [img]="BuildingIcon"
+                      [size]="19">
+                    </lucide-icon>
+  
+                    {{ experience.company }}
+  
+                  </div>
+  
+                </div>
+  
+                @if (experience.current) {
+  
+                  <div class="current-badge">
+  
+                    <span class="status-dot"></span>
+  
+                    Current Role
+  
+                  </div>
+  
+                }
+  
+              </div>
+  
+  
+              <!-- Employment Metadata -->
+  
+              <div class="employment-meta">
+  
+                <div>
+  
+                  <lucide-icon
+                    [img]="MapPinIcon"
+                    [size]="16">
+                  </lucide-icon>
+  
+                  {{ experience.location }}
+  
+                </div>
+  
+                <div>
+  
+                  <lucide-icon
+                    [img]="BriefcaseIcon"
+                    [size]="16">
+                  </lucide-icon>
+  
+                  {{ experience.employmentType }}
+  
+                </div>
+  
+              </div>
+  
+  
+              <!-- Role Description -->
+  
+              <p class="experience-description">
+  
+                {{ experience.description }}
+  
+              </p>
+  
+  
+              <!-- Featured Project -->
+  
+              @if (experience.project) {
+  
+                <div class="featured-project">
+  
+                  <span>Featured Project</span>
+  
+                  <h4>{{ experience.project }}</h4>
+  
+                  <p>{{ experience.projectDescription }}</p>
+  
+                </div>
+  
+              }
+  
+  
+              <!-- Key Responsibilities -->
+  
+              <div class="experience-block">
+  
+                <h4>Key Responsibilities</h4>
+  
+                <ul class="responsibility-list">
+  
+                  @for (
+                    responsibility of experience.responsibilities;
+                    track responsibility
+                  ) {
+  
+                    <li>
+  
+                      <span class="bullet"></span>
+  
+                      <span>{{ responsibility }}</span>
+  
+                    </li>
+  
+                  }
+  
+                </ul>
+  
+              </div>
+  
+  
+              <!-- Technical and Business Contributions -->
+  
+              <div class="experience-block">
+  
+                <h4>Technical &amp; Business Contributions</h4>
+  
+                <ul class="contribution-list">
+  
+                  @for (
+                    contribution of experience.contributions;
+                    track contribution
+                  ) {
+  
+                    <li>
+  
+                      <lucide-icon
+                        [img]="CheckIcon"
+                        [size]="18">
+                      </lucide-icon>
+  
+                      <span>{{ contribution }}</span>
+  
+                    </li>
+  
+                  }
+  
+                </ul>
+  
+              </div>
+  
+  
+              <!-- Technologies and Competencies -->
+  
+              <div class="experience-block technology-block">
+  
+                <h4>Technologies &amp; Competencies</h4>
+  
+                <div class="technology-tags">
+  
+                  @for (
+                    technology of experience.technologies;
+                    track technology
+                  ) {
+  
+                    <span class="technology-tag">
+  
+                      {{ technology }}
+  
+                    </span>
+  
+                  }
+  
+                </div>
+  
+              </div>
+  
+            </article>
+  
+          </div>
+  
+        }
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Payment Technology Exposure -->
+  
+  <section class="section payment-section">
+  
+    <div class="container">
+  
+      <p class="section-label">
+        Industry Knowledge
+      </p>
+  
+      <h2 class="section-title">
+        Payment technology exposure
+      </h2>
+  
+      <p class="section-description">
+        Practical experience across enterprise payment
+        applications, digital banking channels,
+        transaction investigations, incident management
+        and operational financial technology workflows.
+      </p>
+  
+      <div class="payment-grid">
+  
+        @for (domain of paymentDomains; track domain.title) {
+  
+          <article class="payment-card">
+  
+            <div class="icon-wrapper">
+  
+              <lucide-icon
+                [img]="domain.icon"
+                [size]="28">
+              </lucide-icon>
+  
+            </div>
+  
+            <h3>{{ domain.title }}</h3>
+  
+            <p>{{ domain.description }}</p>
+  
+          </article>
+  
+        }
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Call to Action -->
+  
+  <section class="section experience-cta">
+  
+    <div class="container">
+  
+      <div class="cta-content">
+  
+        <p class="section-label">
+          Technical Capabilities
+        </p>
+  
+        <h2>
+          Experience backed by technical expertise.
+        </h2>
+  
+        <p>
+          Explore the programming languages, frameworks,
+          tools, banking competencies and engineering
+          capabilities that support my work in digital
+          banking and financial technology.
+        </p>
+  
+        <div class="cta-actions">
+  
+          <a routerLink="/skills" class="btn btn-primary">
+  
+            Explore my skills
+  
+            <lucide-icon
+              [img]="ArrowRightIcon"
+              [size]="18">
+            </lucide-icon>
+  
+          </a>
+  
+          <a routerLink="/projects" class="btn btn-outline">
+  
+            View my projects
+  
+          </a>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  

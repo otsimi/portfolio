@@ -86,15 +86,24 @@ export class AboutComponent {
     }
   ];
 
-  education = [
-    {
-      institution: 'University of Nairobi',
-      qualification: 'Bachelor of Science in Biochemistry',
-      period: 'Graduated September 2023',
-      description:
-        'Developed strong analytical thinking, research, problem-solving and scientific reasoning skills.'
-    }
-  ];
+ 
+education = [
+  {
+    institution: 'WorldQuant University',
+    qualification: 'Master of Science in Financial Engineering',
+    period: 'Currently Pursuing',
+    description:
+      'Advancing my understanding of quantitative finance, financial modelling, mathematical methods, computational techniques and financial risk.'
+  },
+  {
+    institution: 'University of Nairobi',
+    qualification: 'Bachelor of Science in Biochemistry',
+    period: 'Graduated September 2023',
+    description:
+      'Developed strong analytical thinking, scientific reasoning, research capabilities and structured problem-solving skills.'
+  }
+];
+
 
   onImageError(): void {
     this.imageFailed = true;
