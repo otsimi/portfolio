@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+
+  <rect width="128" height="128" rx="26" fill="#0b1120"></rect>
+
+  <text x="15" y="81" font-family="Arial, sans-serif" font-size="55" font-weight="bold" fill="#f8fafc">BO</text>
+
+  <circle cx="111" cy="78" r="6" fill="#38bdf8"></circle>
+
+</svg>
