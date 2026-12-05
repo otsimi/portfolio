@@ -1,1 +1,627 @@
-<p>projects works!</p>
+<section class="page-header">
+
+    <div class="container">
+  
+      <p class="section-label">
+        Engineering Portfolio
+      </p>
+  
+      <h1>
+        Building technology that
+        <span>solves real problems.</span>
+      </h1>
+  
+      <p class="header-description">
+        A collection of enterprise banking solutions,
+        payment infrastructure applications, mobile
+        financial technology and personal software
+        engineering projects.
+      </p>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Portfolio Summary -->
+  
+  <section class="portfolio-summary">
+  
+    <div class="container summary-grid">
+  
+      <article class="summary-card">
+  
+        <lucide-icon
+          [img]="BuildingIcon"
+          [size]="28">
+        </lucide-icon>
+  
+        <div>
+          <h3>Enterprise Banking</h3>
+          <p>Financial systems and payment channels</p>
+        </div>
+  
+      </article>
+  
+      <article class="summary-card">
+  
+        <lucide-icon
+          [img]="CodeIcon"
+          [size]="28">
+        </lucide-icon>
+  
+        <div>
+          <h3>Software Engineering</h3>
+          <p>Web and mobile application development</p>
+        </div>
+  
+      </article>
+  
+      <article class="summary-card">
+  
+        <lucide-icon
+          [img]="LayersIcon"
+          [size]="28">
+        </lucide-icon>
+  
+        <div>
+          <h3>Systems Integration</h3>
+          <p>Banking services and REST APIs</p>
+        </div>
+  
+      </article>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Projects Section -->
+  
+  <section class="section projects-section">
+  
+    <div class="container">
+  
+      <p class="section-label">
+        Selected Work
+      </p>
+  
+      <h2 class="section-title">
+        Projects &amp; engineering case studies
+      </h2>
+  
+      <p class="section-description">
+        Explore the business challenges, technical
+        solutions, engineering contributions and
+        technologies behind my professional and
+        personal software projects.
+      </p>
+  
+  
+      <!-- Project Filters -->
+  
+      <div
+        class="category-filters"
+        role="group"
+        aria-label="Filter projects">
+  
+        @for (category of categories;
+              track category.value) {
+  
+          <button
+            type="button"
+            class="filter-button"
+            [class.active]="activeCategory() === category.value"
+            [attr.aria-pressed]="activeCategory() === category.value"
+            (click)="selectCategory(category.value)">
+  
+            {{ category.label }}
+  
+          </button>
+  
+        }
+  
+      </div>
+  
+      <p class="results-info" aria-live="polite">
+  
+        Showing {{ filteredProjects().length }}
+        of {{ projects.length }} projects
+  
+      </p>
+  
+  
+      <!-- Project Cards -->
+  
+      <div class="projects-grid">
+  
+        @for (project of filteredProjects();
+              track project.id) {
+  
+          <article
+            class="project-card"
+            [class.featured-card]="project.featured"
+            [class.expanded-card]="isExpanded(project.id)">
+  
+  
+            <!-- Project Header -->
+  
+            <div class="project-header">
+  
+              <div class="project-icon">
+  
+                <lucide-icon
+                  [img]="project.icon"
+                  [size]="32">
+                </lucide-icon>
+  
+              </div>
+  
+              <div class="project-badges">
+  
+                @if (project.featured) {
+  
+                  <span class="featured-badge">
+                    Featured Project
+                  </span>
+  
+                }
+  
+                <span
+                  class="status-badge"
+                  [class.planned-badge]="project.status === 'Proposed Project'">
+  
+                  {{ project.status }}
+  
+                </span>
+  
+              </div>
+  
+            </div>
+  
+  
+            <!-- Project Information -->
+  
+            <p class="project-subtitle">
+  
+              {{ project.subtitle }}
+  
+            </p>
+  
+            <h3>{{ project.title }}</h3>
+  
+            <p class="organization">
+  
+              <lucide-icon
+                [img]="BuildingIcon"
+                [size]="15">
+              </lucide-icon>
+  
+              {{ project.organization }}
+  
+            </p>
+  
+            <p class="project-description">
+  
+              {{ project.description }}
+  
+            </p>
+  
+  
+            <!-- SACCO Switch Architecture -->
+  
+            @if (project.id === 'sacco-switch') {
+  
+              <div class="architecture-preview">
+  
+                <div class="architecture-heading">
+  
+                  <lucide-icon
+                    [img]="LayersIcon"
+                    [size]="20">
+                  </lucide-icon>
+  
+                  <h4>Conceptual System Architecture</h4>
+  
+                </div>
+  
+                <div class="architecture-diagram">
+  
+                  <div class="architecture-channels">
+  
+                    <div class="architecture-node">
+  
+                      <lucide-icon
+                        [img]="MonitorIcon"
+                        [size]="25">
+                      </lucide-icon>
+  
+                      <span>ATM</span>
+  
+                    </div>
+  
+                    <div class="architecture-node">
+  
+                      <lucide-icon
+                        [img]="CreditCardIcon"
+                        [size]="25">
+                      </lucide-icon>
+  
+                      <span>POS</span>
+  
+                    </div>
+  
+                    <div class="architecture-node">
+  
+                      <lucide-icon
+                        [img]="BuildingIcon"
+                        [size]="25">
+                      </lucide-icon>
+  
+                      <span>Agency Banking</span>
+  
+                    </div>
+  
+                  </div>
+  
+                  <div
+                    class="architecture-connector"
+                    aria-hidden="true">
+  
+                    ↕
+  
+                  </div>
+  
+                  <div class="architecture-layer middleware-layer">
+  
+                    <lucide-icon
+                      [img]="ServerIcon"
+                      [size]="26">
+                    </lucide-icon>
+  
+                    <strong>Payment Middleware</strong>
+  
+                    <span>
+                      Channel Integration &amp; Routing
+                    </span>
+  
+                  </div>
+  
+                  <div
+                    class="architecture-connector"
+                    aria-hidden="true">
+  
+                    ↕
+  
+                  </div>
+  
+                  <div class="architecture-layer core-layer">
+  
+                    <lucide-icon
+                      [img]="DatabaseIcon"
+                      [size]="26">
+                    </lucide-icon>
+  
+                    <strong>SACCO Core Banking</strong>
+  
+                    <span>
+                      Financial Services &amp; Account Systems
+                    </span>
+  
+                  </div>
+  
+                  <div class="administration-layer">
+  
+                    <lucide-icon
+                      [img]="MonitorIcon"
+                      [size]="22">
+                    </lucide-icon>
+  
+                    <div>
+  
+                      <strong>
+                        Administrative Web Portal
+                      </strong>
+  
+                      <span>
+                        Onboarding · Management · Reporting
+                      </span>
+  
+                    </div>
+  
+                  </div>
+  
+                </div>
+  
+                <p class="architecture-note">
+  
+                  Illustrative architecture for portfolio
+                  purposes. This is not a reproduction
+                  of the proprietary production system.
+  
+                </p>
+  
+              </div>
+  
+            }
+  
+  
+            <!-- Technology Stack -->
+  
+            <div class="technology-section">
+  
+              <h4>Technology Stack</h4>
+  
+              <div class="technology-tags">
+  
+                @for (technology of project.technologies;
+                      track technology) {
+  
+                  <span class="technology-tag">
+  
+                    {{ technology }}
+  
+                  </span>
+  
+                }
+  
+              </div>
+  
+            </div>
+  
+  
+            <!-- Case Study Toggle -->
+  
+            <button
+              type="button"
+              class="case-study-button"
+              [attr.aria-expanded]="isExpanded(project.id)"
+              [attr.aria-controls]="'details-' + project.id"
+              (click)="toggleProject(project.id)">
+  
+              <span>
+  
+                @if (isExpanded(project.id)) {
+  
+                  Hide Case Study
+  
+                } @else {
+  
+                  View Engineering Case Study
+  
+                }
+  
+              </span>
+  
+              <lucide-icon
+                [img]="isExpanded(project.id)
+                  ? ChevronUpIcon
+                  : ChevronDownIcon"
+                [size]="20">
+              </lucide-icon>
+  
+            </button>
+  
+  
+            <!-- Expandable Case Study -->
+  
+            <div
+              class="case-study"
+              [id]="'details-' + project.id"
+              [hidden]="!isExpanded(project.id)">
+  
+              <div class="case-study-block">
+  
+                <p class="block-label">
+                  01 — Business Problem
+                </p>
+  
+                <p>{{ project.problem }}</p>
+  
+              </div>
+  
+              <div class="case-study-block">
+  
+                <p class="block-label">
+                  02 — Technical Solution
+                </p>
+  
+                <p>{{ project.solution }}</p>
+  
+              </div>
+  
+              <div class="case-study-block">
+  
+                <p class="block-label">
+                  03 — My Role
+                </p>
+  
+                <p>{{ project.role }}</p>
+  
+              </div>
+  
+              <div class="case-study-block">
+  
+                <p class="block-label">
+  
+                  @if (project.status === 'Proposed Project') {
+  
+                    04 — Planned Implementation
+  
+                  } @else {
+  
+                    04 — Technical Contributions
+  
+                  }
+  
+                </p>
+  
+                <ul class="contribution-list">
+  
+                  @for (contribution of project.contributions;
+                        track contribution) {
+  
+                    <li>
+  
+                      <lucide-icon
+                        [img]="CheckIcon"
+                        [size]="18">
+                      </lucide-icon>
+  
+                      <span>{{ contribution }}</span>
+  
+                    </li>
+  
+                  }
+  
+                </ul>
+  
+              </div>
+  
+              <div class="case-study-block">
+  
+                <p class="block-label">
+                  05 — Engineering Focus
+                </p>
+  
+                <div class="focus-tags">
+  
+                  @for (focus of project.engineeringFocus;
+                        track focus) {
+  
+                    <span class="focus-tag">
+  
+                      {{ focus }}
+  
+                    </span>
+  
+                  }
+  
+                </div>
+  
+              </div>
+  
+              <div class="business-value">
+  
+                <h4>Business Value</h4>
+  
+                <p>{{ project.businessValue }}</p>
+  
+              </div>
+  
+            </div>
+  
+          </article>
+  
+        } @empty {
+  
+          <div class="empty-state">
+  
+            <lucide-icon
+              [img]="FolderIcon"
+              [size]="40">
+            </lucide-icon>
+  
+            <h3>No projects found</h3>
+  
+            <p>Select another project category.</p>
+  
+          </div>
+  
+        }
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Confidentiality Notice -->
+  
+  <section class="confidentiality-section">
+  
+    <div class="container">
+  
+      <div class="confidentiality-card">
+  
+        <lucide-icon
+          [img]="ShieldIcon"
+          [size]="32">
+        </lucide-icon>
+  
+        <div>
+  
+          <h3>Professional Confidentiality</h3>
+  
+          <p>
+            Enterprise project descriptions highlight
+            my individual contributions and general
+            engineering concepts. Proprietary source
+            code, confidential banking information,
+            production configurations and customer
+            data are not included.
+          </p>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  </section>
+  
+  
+  <!-- Call to Action -->
+  
+  <section class="section projects-cta">
+  
+    <div class="container">
+  
+      <div class="cta-content">
+  
+        <p class="section-label">
+          Let's Connect
+        </p>
+  
+        <h2>
+          Interested in building reliable financial technology?
+        </h2>
+  
+        <p>
+          I am interested in opportunities involving
+          payment infrastructure, card platforms,
+          digital banking, systems integration and
+          enterprise software engineering.
+        </p>
+  
+        <div class="cta-actions">
+  
+          <a
+            routerLink="/contact"
+            class="btn btn-primary">
+  
+            Get in touch
+  
+            <lucide-icon
+              [img]="ArrowRightIcon"
+              [size]="18">
+            </lucide-icon>
+  
+          </a>
+  
+          <a
+            routerLink="/experience"
+            class="btn btn-outline">
+  
+            View my experience
+  
+          </a>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  </section>  
